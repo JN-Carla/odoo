@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Personal data page -->
+    <template id="portal_my_employee" name="My Employee Data">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4">
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="mb-4">My Data</h2>
+                    </div>
+                </div>
+
+                <!-- Navigation tabs -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <ul class="nav nav-tabs">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="/my/employee">Personal Information</a>
+                            </li>
+                            <li t-if="show_leaves" class="nav-item">
+                                <a class="nav-link" href="/my/employee/leaves">Time Off</a>
+                            </li>
+                            <li t-if="show_attendance" class="nav-item">
+                                <a class="nav-link" href="/my/employee/attendance">Attendance</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Personal info card -->
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <img t-attf-src="/web/image/hr.employee/#{employee.id}/image_128"
+                             class="img img-fluid rounded-circle"
+                             alt="Employee Photo"/>
+                    </div>
+                    <div class="col-md-9">
+                        <table class="table table-borderless">
+                            <tr>
+                                <th class="w-25">Name</th>
+                                <td><t t-out="employee.name"/></td>
+                            </tr>
+                            <tr>
+                                <th>Job Title</th>
+                                <td><t t-out="employee.job_title or '-'"/></td>
+                            </tr>
+                            <tr>
+                                <th>Department</th>
+                                <td><t t-out="employee.department_id.name or '-'"/></td>
+                            </tr>
+                            <tr>
+                                <th>Work Email</th>
+                                <td><t t-out="employee.work_email or '-'"/></td>
+                            </tr>
+                            <tr>
+                                <th>Work Phone</th>
+                                <td><t t-out="employee.work_phone or '-'"/></td>
+                            </tr>
+                            <tr>
+                                <th>Work Location</th>
+                                <td><t t-out="employee.work_location_id.name or '-'"/></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>
