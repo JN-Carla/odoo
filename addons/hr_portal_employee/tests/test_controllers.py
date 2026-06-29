@@ -44,3 +44,21 @@ class TestEmployeePortalController(HttpCase):
         self.authenticate('no_emp_portal@test.com', 'portal123')
         res = self.url_open('/my/employee')
         self.assertNotEqual(res.status_code, 200, "User without employee must not get 200")
+
+    def test_leaves_page_404_when_hr_holidays_not_installed(self):
+        """If hr_holidays is not installed, /my/employee/leaves returns 404."""
+        # This test only verifies the graceful fallback path.
+        # If hr_holidays IS installed in the test DB, the route returns 200 — skip.
+        self.authenticate('emp_portal@test.com', 'portal123')
+        if 'hr_holidays' in self.env.registry._init_modules:
+            self.skipTest('hr_holidays is installed — 404 path not active')
+        res = self.url_open('/my/employee/leaves')
+        self.assertEqual(res.status_code, 404)
+
+    def test_leaves_page_200_when_hr_holidays_installed(self):
+        """If hr_holidays is installed, /my/employee/leaves returns 200 for a portal user with an employee."""
+        self.authenticate('emp_portal@test.com', 'portal123')
+        if 'hr_holidays' not in self.env.registry._init_modules:
+            self.skipTest('hr_holidays is not installed — 200 path not active')
+        res = self.url_open('/my/employee/leaves')
+        self.assertEqual(res.status_code, 200)

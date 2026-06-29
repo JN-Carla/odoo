@@ -69,12 +69,95 @@
     </template>
 
 
-    <!-- Leaves page — stub, completed in Task 4 -->
+    <!-- Leaves page -->
     <template id="portal_my_employee_leaves" name="My Time Off">
         <t t-call="portal.portal_layout">
             <div class="container mt-4">
-                <h2>Time Off</h2>
-                <p>Loading...</p>
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="mb-4">My Data</h2>
+                    </div>
+                </div>
+
+                <!-- Navigation tabs -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <ul class="nav nav-tabs">
+                            <li class="nav-item">
+                                <a class="nav-link" href="/my/employee">Personal Information</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" href="/my/employee/leaves">Time Off</a>
+                            </li>
+                            <li t-if="show_attendance" class="nav-item">
+                                <a class="nav-link" href="/my/employee/attendance">Attendance</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Leave balances -->
+                <div t-if="leave_types" class="row mb-4">
+                    <div class="col-12">
+                        <h4>Available Balance</h4>
+                        <div class="row">
+                            <t t-foreach="leave_types" t-as="lt">
+                                <div class="col-md-3 mb-3">
+                                    <div class="card text-center">
+                                        <div class="card-body">
+                                            <h5 class="card-title"><t t-out="lt.name"/></h5>
+                                            <p class="card-text display-6">
+                                                <t t-out="lt.virtual_remaining_leaves"/>
+                                            </p>
+                                            <small class="text-muted">days remaining</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leave requests table -->
+                <div class="row">
+                    <div class="col-12">
+                        <h4>My Leave Requests</h4>
+                        <t t-if="not leaves">
+                            <p class="text-muted">No leave requests found.</p>
+                        </t>
+                        <t t-else="">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Type</th>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th>Days</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="leaves" t-as="leave">
+                                        <tr>
+                                            <td><t t-out="leave.holiday_status_id.name"/></td>
+                                            <td><t t-out="leave.date_from.strftime('%d/%m/%Y')"/></td>
+                                            <td><t t-out="leave.date_to.strftime('%d/%m/%Y')"/></td>
+                                            <td><t t-out="leave.number_of_days"/></td>
+                                            <td>
+                                                <span t-attf-class="badge #{
+                                                    'bg-success' if leave.state == 'validate' else
+                                                    'bg-danger' if leave.state == 'refuse' else
+                                                    'bg-warning text-dark'}">
+                                                    <t t-out="leave.state_selection_display if hasattr(leave, 'state_selection_display') else leave.state"/>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </div>
             </div>
         </t>
     </template>
