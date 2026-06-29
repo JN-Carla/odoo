@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta
+
 from odoo import http
 from odoo.http import request
 from odoo.addons.portal.controllers.portal import CustomerPortal
@@ -34,9 +36,9 @@ class EmployeePortal(CustomerPortal):
             ('employee_id.user_id', '=', request.env.uid),
             ('state', 'not in', ['draft', 'cancel']),
         ], order='date_from desc')
-        leave_types = request.env['hr.leave.type'].with_context(
+        leave_types = request.env['hr.leave.type'].sudo().with_context(
             employee_id=employee.id
-        ).sudo().search([
+        ).search([
             ('requires_allocation', '=', 'yes'),
             ('active', '=', True),
         ])
@@ -54,7 +56,6 @@ class EmployeePortal(CustomerPortal):
         employee = self._get_employee()
         if not employee or not self._is_module_installed('hr_attendance'):
             return request.not_found()
-        from datetime import datetime, timedelta
         date_from = datetime.now() - timedelta(days=30)
         attendances = request.env['hr.attendance'].sudo().search([
             ('employee_id.user_id', '=', request.env.uid),

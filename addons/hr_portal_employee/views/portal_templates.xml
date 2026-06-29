@@ -68,4 +68,25 @@
         </t>
     </template>
 
+
+    <!-- Leaves page — stub, completed in Task 4 -->
+    <template id="portal_my_employee_leaves" name="My Time Off">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4">
+                <h2>Time Off</h2>
+                <p>Loading...</p>
+            </div>
+        </t>
+    </template>
+
+    <!-- Attendance page — stub, completed in Task 5 -->
+    <template id="portal_my_employee_attendance" name="My Attendance">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4">
+                <h2>Attendance</h2>
+                <p>Loading...</p>
+            </div>
+        </t>
+    </template>
+
 </odoo>
