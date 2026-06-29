@@ -162,12 +162,76 @@
         </t>
     </template>
 
-    <!-- Attendance page — stub, completed in Task 5 -->
+    <!-- Attendance page -->
     <template id="portal_my_employee_attendance" name="My Attendance">
         <t t-call="portal.portal_layout">
             <div class="container mt-4">
-                <h2>Attendance</h2>
-                <p>Loading...</p>
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="mb-4">My Data</h2>
+                    </div>
+                </div>
+
+                <!-- Navigation tabs -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <ul class="nav nav-tabs">
+                            <li class="nav-item">
+                                <a class="nav-link" href="/my/employee">Personal Information</a>
+                            </li>
+                            <li t-if="show_leaves" class="nav-item">
+                                <a class="nav-link" href="/my/employee/leaves">Time Off</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" href="/my/employee/attendance">Attendance</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Attendance table (last 30 days) -->
+                <div class="row">
+                    <div class="col-12">
+                        <h4>Attendance — Last 30 Days</h4>
+                        <t t-if="not attendances">
+                            <p class="text-muted">No attendance records found for the last 30 days.</p>
+                        </t>
+                        <t t-else="">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Check In</th>
+                                        <th>Check Out</th>
+                                        <th>Hours Worked</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="attendances" t-as="att">
+                                        <tr>
+                                            <td><t t-out="att.check_in.strftime('%d/%m/%Y')"/></td>
+                                            <td><t t-out="att.check_in.strftime('%H:%M')"/></td>
+                                            <td>
+                                                <t t-if="att.check_out">
+                                                    <t t-out="att.check_out.strftime('%H:%M')"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <span class="badge bg-warning text-dark">In progress</span>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                <t t-if="att.worked_hours">
+                                                    <t t-out="'%.1f h' % att.worked_hours"/>
+                                                </t>
+                                                <t t-else="">—</t>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                    </div>
+                </div>
             </div>
         </t>
     </template>

@@ -62,3 +62,19 @@ class TestEmployeePortalController(HttpCase):
             self.skipTest('hr_holidays is not installed — 200 path not active')
         res = self.url_open('/my/employee/leaves')
         self.assertEqual(res.status_code, 200)
+
+    def test_attendance_page_404_when_hr_attendance_not_installed(self):
+        """If hr_attendance is not installed, /my/employee/attendance returns 404."""
+        self.authenticate('emp_portal@test.com', 'portal123')
+        if 'hr_attendance' in self.env.registry._init_modules:
+            self.skipTest('hr_attendance is installed — 404 path not active')
+        res = self.url_open('/my/employee/attendance')
+        self.assertEqual(res.status_code, 404)
+
+    def test_attendance_page_200_when_hr_attendance_installed(self):
+        """If hr_attendance is installed, /my/employee/attendance returns 200."""
+        self.authenticate('emp_portal@test.com', 'portal123')
+        if 'hr_attendance' not in self.env.registry._init_modules:
+            self.skipTest('hr_attendance is not installed — 200 path not active')
+        res = self.url_open('/my/employee/attendance')
+        self.assertEqual(res.status_code, 200)
