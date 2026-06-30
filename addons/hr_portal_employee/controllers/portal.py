@@ -21,7 +21,7 @@ class EmployeePortal(CustomerPortal):
         if not employee:
             return request.redirect('/my')
         return request.render('hr_portal_employee.portal_my_employee', {
-            'employee': employee,
+            'employee': employee.sudo(),
             'page_name': 'employee',
             'show_leaves': self._is_module_installed('hr_holidays'),
             'show_attendance': self._is_module_installed('hr_attendance'),

@@ -27,6 +27,21 @@ class TestEmployeePortalController(HttpCase):
             'groups_id': [(6, 0, [portal_group.id])],
         })
 
+    def test_portal_user_with_department_and_location_gets_200(self):
+        """Employee page must not crash when department and work_location are set (sudo access)."""
+        department = self.env['hr.department'].create({'name': 'Test Dept'})
+        work_location = self.env['hr.work.location'].create({
+            'name': 'Test Location',
+            'location_type': 'office',
+        })
+        self.employee.sudo().write({
+            'department_id': department.id,
+            'work_location_id': work_location.id,
+        })
+        self.authenticate('emp_portal@test.com', 'portal123')
+        res = self.url_open('/my/employee')
+        self.assertEqual(res.status_code, 200)
+
     def test_unauthenticated_redirects_to_login(self):
         """Unauthenticated GET /my/employee redirects to login."""
         res = self.url_open('/my/employee')
