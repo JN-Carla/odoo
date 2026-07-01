@@ -121,5 +121,9 @@ class OtpPortalController(http.Controller):
             'signup_expiration': False,
         })
 
-        request.session.authenticate(request.db, user.login, password)
+        request.session.authenticate(request.db, {
+            'login': user.login,
+            'password': password,
+            'type': 'password',
+        })
         return request.redirect('/my/employee')

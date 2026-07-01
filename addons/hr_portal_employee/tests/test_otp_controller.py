@@ -115,3 +115,16 @@ class TestOtpController(HttpCase):
                             data={'password': 'abc', 'confirm_password': 'abc', 'csrf_token': csrf})
         self.assertEqual(res.status_code, 200)
         self.assertIn(b'8 caracteres', res.content)
+
+    def test_valid_password_sets_and_redirects_to_employee(self):
+        otp = self.env['hr.portal.otp'].generate_for_partner(self.partner, self.token)
+        otp.verified = True
+        get_res = self.url_open('/portal/set-password/%s' % self.token)
+        csrf = self._get_csrf(get_res)
+        res = self.url_open('/portal/set-password/%s' % self.token,
+                            data={'password': 'NewPass123', 'confirm_password': 'NewPass123', 'csrf_token': csrf})
+        self.assertIn('/my/employee', res.url)
+        otp.invalidate_recordset()
+        self.assertTrue(otp.used)
+        self.partner.invalidate_recordset()
+        self.assertFalse(self.partner.signup_token)
