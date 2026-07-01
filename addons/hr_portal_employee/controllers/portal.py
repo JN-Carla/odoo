@@ -8,7 +8,7 @@ from odoo.addons.portal.controllers.portal import CustomerPortal
 class EmployeePortal(CustomerPortal):
 
     def _get_employee(self):
-        return request.env['hr.employee'].search(
+        return request.env['hr.employee'].sudo().search(
             [('user_id', '=', request.env.uid)], limit=1
         )
 
