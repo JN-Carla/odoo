@@ -56,3 +56,36 @@ class TestHrPortalOtp(TransactionCase):
         otp.verified = True
         otp.used = True
         self.assertFalse(otp.is_verified_for_password())
+
+
+@tagged('post_install', '-at_install')
+class TestSignupUrlOverride(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        portal_group = cls.env.ref('base.group_portal')
+        cls.portal_user = cls.env['res.users'].create({
+            'name': 'Portal Emp',
+            'login': 'portal_emp_url@test.com',
+            'email': 'portal_emp_url@test.com',
+            'password': 'test123',
+            'groups_id': [(6, 0, [portal_group.id])],
+        })
+        cls.employee = cls.env['hr.employee'].create({
+            'name': 'Portal Emp',
+            'user_id': cls.portal_user.id,
+        })
+        cls.partner = cls.portal_user.partner_id
+
+    def test_employee_gets_verify_url(self):
+        self.partner.sudo().signup_prepare()
+        url = self.partner._get_signup_url()
+        self.assertIn('/portal/verify/', url)
+        self.assertIn(self.partner.sudo().signup_token, url)
+
+    def test_non_employee_partner_gets_standard_url(self):
+        plain_partner = self.env['res.partner'].create({'name': 'Plain', 'email': 'plain@test.com'})
+        plain_partner.sudo().signup_prepare()
+        url = plain_partner._get_signup_url()
+        self.assertNotIn('/portal/verify/', url)
