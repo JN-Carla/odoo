@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Page shown after landing on /portal/verify/<token> -->
+    <!-- Also used for error states (expired, max_attempts, wrong_code) -->
+    <template id="otp_sent" name="OTP Verification">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="card shadow-sm">
+                            <div class="card-body p-4">
+                                <h3 class="card-title mb-4">Verificação de identidade</h3>
+
+                                <!-- Error: max attempts reached -->
+                                <t t-if="error == 'max_attempts'">
+                                    <div class="alert alert-danger">
+                                        Demasiadas tentativas falhadas. O código foi invalidado.
+                                    </div>
+                                    <a t-attf-href="/portal/verify/{{ token }}" class="btn btn-primary">
+                                        Receber novo código
+                                    </a>
+                                </t>
+
+                                <!-- Error: code expired -->
+                                <t t-elif="error == 'expired'">
+                                    <div class="alert alert-warning">
+                                        O código expirou.
+                                    </div>
+                                    <a t-attf-href="/portal/verify/{{ token }}" class="btn btn-primary">
+                                        Receber novo código
+                                    </a>
+                                </t>
+
+                                <!-- Normal flow: enter code -->
+                                <t t-else="">
+                                    <p>Enviámos um código de 6 dígitos para o teu email.</p>
+                                    <t t-if="error == 'wrong_code'">
+                                        <div class="alert alert-danger">
+                                            Código incorreto.
+                                            Tens ainda <strong><t t-esc="attempts_left"/></strong>
+                                            tentativa(s).
+                                        </div>
+                                    </t>
+                                    <form t-attf-action="/portal/verify/{{ token }}/check" method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <div class="mb-3">
+                                            <label class="form-label">Código de verificação</label>
+                                            <input type="text" name="otp_code" class="form-control form-control-lg text-center"
+                                                   maxlength="6" autocomplete="one-time-code"
+                                                   inputmode="numeric" pattern="[0-9]{6}"
+                                                   placeholder="000000" autofocus="autofocus"/>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            Verificar
+                                        </button>
+                                    </form>
+                                </t>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Invalid or expired invite link -->
+    <template id="otp_invalid_token" name="OTP Invalid Token">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="alert alert-danger">
+                            <h4>Link inválido ou expirado</h4>
+                            <p>Este link de convite não é válido. Contacta o administrador para receber um novo convite.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Set password page -->
+    <template id="set_password" name="Define Password">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <div class="card shadow-sm">
+                            <div class="card-body p-4">
+                                <h3 class="card-title mb-4">Define a tua password</h3>
+
+                                <t t-if="error == 'mismatch'">
+                                    <div class="alert alert-danger">As passwords não coincidem.</div>
+                                </t>
+                                <t t-if="error == 'too_short'">
+                                    <div class="alert alert-danger">A password deve ter pelo menos 8 caracteres.</div>
+                                </t>
+
+                                <form t-attf-action="/portal/set-password/{{ token }}" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                    <div class="mb-3">
+                                        <label class="form-label">Password</label>
+                                        <input type="password" name="password" class="form-control"
+                                               minlength="8" required="required"/>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Confirmar password</label>
+                                        <input type="password" name="confirm_password" class="form-control"
+                                               minlength="8" required="required"/>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        Definir password
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>
