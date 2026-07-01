@@ -7,8 +7,10 @@
     'data': [
         'security/ir.model.access.csv',
         'security/hr_portal_security.xml',
+        'data/mail_template_otp.xml',
         'views/portal_my_home.xml',
         'views/portal_templates.xml',
+        'views/otp_templates.xml',
     ],
     'installable': True,
     'license': 'LGPL-3',
