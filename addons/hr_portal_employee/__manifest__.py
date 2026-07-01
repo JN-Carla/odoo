@@ -10,6 +10,7 @@
         'data/mail_template_otp.xml',
         'views/portal_my_home.xml',
         'views/portal_templates.xml',
+        'views/portal_employees_admin.xml',
         'views/otp_templates.xml',
     ],
     'installable': True,

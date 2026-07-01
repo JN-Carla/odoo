@@ -9,6 +9,11 @@
                     <t t-set="url" t-value="'/my/employee'"/>
                     <t t-set="config_card" t-value="True"/>
                 </t>
+                <t t-if="request.env.user.has_group('base.group_user')" t-call="portal.portal_docs_entry">
+                    <t t-set="title">Funcionários</t>
+                    <t t-set="url" t-value="'/my/employees'"/>
+                    <t t-set="config_card" t-value="True"/>
+                </t>
             </div>
         </xpath>
     </template>
