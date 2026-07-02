@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Hide "Edit information" button from portal sidebar -->
+    <template id="portal_side_content_no_edit" inherit_id="portal.side_content">
+        <xpath expr="//a[contains(@href,'/my/account')]" position="replace"/>
+    </template>
+
+    <!-- Hide all standard Odoo portal sections (invoices, orders, etc.) -->
+    <template id="portal_my_home_hide_common" inherit_id="portal.portal_my_home">
+        <xpath expr="//div[@id='portal_common_category']" position="replace">
+            <div id="portal_common_category" class="d-none"/>
+        </xpath>
+    </template>
+
+    <!-- Show only My Data card -->
     <template id="portal_my_home_employee" name="My Employee Data"
               inherit_id="portal.portal_my_home" customize_show="False" priority="30">
         <xpath expr="//div[@id='portal_common_category']" position="before">
@@ -7,11 +20,6 @@
                 <t t-call="portal.portal_docs_entry">
                     <t t-set="title">My Data</t>
                     <t t-set="url" t-value="'/my/employee'"/>
-                    <t t-set="config_card" t-value="True"/>
-                </t>
-                <t t-if="request.env.user.has_group('base.group_user')" t-call="portal.portal_docs_entry">
-                    <t t-set="title">Funcionários</t>
-                    <t t-set="url" t-value="'/my/employees'"/>
                     <t t-set="config_card" t-value="True"/>
                 </t>
             </div>
