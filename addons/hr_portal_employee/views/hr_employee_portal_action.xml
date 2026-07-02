@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_hr_employee_grant_portal" model="ir.actions.server">
+        <field name="name">Conceder acesso ao portal</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+partners = records.mapped('work_contact_id').filtered(lambda p: p.id)
+if not partners:
+    partners = records.mapped('user_id.partner_id').filtered(lambda p: p.id)
+if partners:
+    action = env['portal.wizard'].with_context(active_ids=partners.ids).action_open_wizard()
+        </field>
+    </record>
+</odoo>
