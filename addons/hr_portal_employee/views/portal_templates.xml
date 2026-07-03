@@ -7,7 +7,7 @@
             <div class="container mt-4">
                 <div class="row">
                     <div class="col-12">
-                        <h2 class="mb-4">My Data</h2>
+                        <h2 class="mb-4">Os meus dados</h2>
                     </div>
                 </div>
 
@@ -16,13 +16,13 @@
                     <div class="col-12">
                         <ul class="nav nav-tabs">
                             <li class="nav-item">
-                                <a class="nav-link active" href="/my/employee">Personal Information</a>
+                                <a class="nav-link active" href="/my/employee">Dados Pessoais</a>
                             </li>
                             <li t-if="show_leaves" class="nav-item">
-                                <a class="nav-link" href="/my/employee/leaves">Time Off</a>
+                                <a class="nav-link" href="/my/employee/leaves">Férias</a>
                             </li>
                             <li t-if="show_attendance" class="nav-item">
-                                <a class="nav-link" href="/my/employee/attendance">Attendance</a>
+                                <a class="nav-link" href="/my/employee/attendance">Assiduidade</a>
                             </li>
                         </ul>
                     </div>
@@ -33,32 +33,32 @@
                     <div class="col-md-3 mb-4">
                         <img t-attf-src="/web/image/hr.employee/#{employee.id}/image_128"
                              class="img img-fluid rounded-circle"
-                             alt="Employee Photo"/>
+                             alt="Foto do Funcionário"/>
                     </div>
                     <div class="col-md-9">
                         <table class="table table-borderless">
                             <tr>
-                                <th class="w-25">Name</th>
+                                <th class="w-25">Nome</th>
                                 <td><t t-out="employee.name"/></td>
                             </tr>
                             <tr>
-                                <th>Job Title</th>
+                                <th>Cargo</th>
                                 <td><t t-out="employee.job_title or '-'"/></td>
                             </tr>
                             <tr>
-                                <th>Department</th>
+                                <th>Departamento</th>
                                 <td><t t-out="employee.department_id.name or '-'"/></td>
                             </tr>
                             <tr>
-                                <th>Work Email</th>
+                                <th>Email de Trabalho</th>
                                 <td><t t-out="employee.work_email or '-'"/></td>
                             </tr>
                             <tr>
-                                <th>Work Phone</th>
+                                <th>Telefone de Trabalho</th>
                                 <td><t t-out="employee.work_phone or '-'"/></td>
                             </tr>
                             <tr>
-                                <th>Work Location</th>
+                                <th>Localização</th>
                                 <td><t t-out="employee.work_location_id.name or '-'"/></td>
                             </tr>
                         </table>
@@ -75,7 +75,7 @@
             <div class="container mt-4">
                 <div class="row">
                     <div class="col-12">
-                        <h2 class="mb-4">My Data</h2>
+                        <h2 class="mb-4">Os meus dados</h2>
                     </div>
                 </div>
 
@@ -84,13 +84,13 @@
                     <div class="col-12">
                         <ul class="nav nav-tabs">
                             <li class="nav-item">
-                                <a class="nav-link" href="/my/employee">Personal Information</a>
+                                <a class="nav-link" href="/my/employee">Dados Pessoais</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link active" href="/my/employee/leaves">Time Off</a>
+                                <a class="nav-link active" href="/my/employee/leaves">Férias</a>
                             </li>
                             <li t-if="show_attendance" class="nav-item">
-                                <a class="nav-link" href="/my/employee/attendance">Attendance</a>
+                                <a class="nav-link" href="/my/employee/attendance">Assiduidade</a>
                             </li>
                         </ul>
                     </div>
@@ -99,7 +99,7 @@
                 <!-- Leave balances -->
                 <div t-if="leave_types" class="row mb-4">
                     <div class="col-12">
-                        <h4>Available Balance</h4>
+                        <h4>Saldo Disponível</h4>
                         <div class="row">
                             <t t-foreach="leave_types" t-as="lt">
                                 <div class="col-md-3 mb-3">
@@ -109,7 +109,7 @@
                                             <p class="card-text display-6">
                                                 <t t-out="lt.virtual_remaining_leaves"/>
                                             </p>
-                                            <small class="text-muted">days remaining</small>
+                                            <small class="text-muted">dias restantes</small>
                                         </div>
                                     </div>
                                 </div>
@@ -121,19 +121,19 @@
                 <!-- Leave requests table -->
                 <div class="row">
                     <div class="col-12">
-                        <h4>My Leave Requests</h4>
+                        <h4>Os meus Pedidos de Férias</h4>
                         <t t-if="not leaves">
-                            <p class="text-muted">No leave requests found.</p>
+                            <p class="text-muted">Nenhum pedido de férias encontrado.</p>
                         </t>
                         <t t-else="">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Type</th>
-                                        <th>From</th>
-                                        <th>To</th>
-                                        <th>Days</th>
-                                        <th>Status</th>
+                                        <th>Tipo</th>
+                                        <th>De</th>
+                                        <th>Até</th>
+                                        <th>Dias</th>
+                                        <th>Estado</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -145,7 +145,7 @@
                                             <td><t t-esc="'%.1f' % leave.number_of_days"/></td>
                                             <td>
                                                 <span t-attf-class="badge #{'bg-success' if leave.state == 'validate' else 'bg-danger' if leave.state == 'refuse' else 'bg-warning text-dark'}">
-                                                    <t t-esc="{'confirm': 'To Approve', 'validate1': 'Second Approval', 'validate': 'Approved', 'refuse': 'Refused', 'cancel': 'Cancelled'}.get(leave.state, leave.state)"/>
+                                                    <t t-esc="{'confirm': 'Por Aprovar', 'validate1': 'Segunda Aprovação', 'validate': 'Aprovado', 'refuse': 'Recusado', 'cancel': 'Cancelado'}.get(leave.state, leave.state)"/>
                                                 </span>
                                             </td>
                                         </tr>
@@ -165,7 +165,7 @@
             <div class="container mt-4">
                 <div class="row">
                     <div class="col-12">
-                        <h2 class="mb-4">My Data</h2>
+                        <h2 class="mb-4">Os meus dados</h2>
                     </div>
                 </div>
 
@@ -174,13 +174,13 @@
                     <div class="col-12">
                         <ul class="nav nav-tabs">
                             <li class="nav-item">
-                                <a class="nav-link" href="/my/employee">Personal Information</a>
+                                <a class="nav-link" href="/my/employee">Dados Pessoais</a>
                             </li>
                             <li t-if="show_leaves" class="nav-item">
-                                <a class="nav-link" href="/my/employee/leaves">Time Off</a>
+                                <a class="nav-link" href="/my/employee/leaves">Férias</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link active" href="/my/employee/attendance">Attendance</a>
+                                <a class="nav-link active" href="/my/employee/attendance">Assiduidade</a>
                             </li>
                         </ul>
                     </div>
@@ -189,18 +189,18 @@
                 <!-- Attendance table (last 30 days) -->
                 <div class="row">
                     <div class="col-12">
-                        <h4>Attendance — Last 30 Days</h4>
+                        <h4>Assiduidade — Últimos 30 Dias</h4>
                         <t t-if="not attendances">
-                            <p class="text-muted">No attendance records found for the last 30 days.</p>
+                            <p class="text-muted">Nenhum registo de assiduidade encontrado nos últimos 30 dias.</p>
                         </t>
                         <t t-else="">
                             <table class="table table-striped">
                                 <thead>
                                     <tr>
-                                        <th>Date</th>
-                                        <th>Check In</th>
-                                        <th>Check Out</th>
-                                        <th>Hours Worked</th>
+                                        <th>Data</th>
+                                        <th>Entrada</th>
+                                        <th>Saída</th>
+                                        <th>Horas Trabalhadas</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -213,7 +213,7 @@
                                                     <t t-out="att.check_out.strftime('%H:%M')"/>
                                                 </t>
                                                 <t t-else="">
-                                                    <span class="badge bg-warning text-dark">In progress</span>
+                                                    <span class="badge bg-warning text-dark">Em curso</span>
                                                 </t>
                                             </td>
                                             <td>

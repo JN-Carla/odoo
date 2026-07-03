@@ -55,21 +55,12 @@ class EmployeePortal(CustomerPortal):
     def portal_employees_list(self, **kwargs):
         if not request.env.user.has_group('base.group_user'):
             return request.redirect('/my')
-        employees = request.env['hr.employee'].sudo().search([], order='name asc')
+        employees = request.env['hr.employee'].sudo().search([
+            ('user_id', '!=', False),
+            ('user_id.state', '=', 'active'),
+        ], order='name asc')
         return request.render('hr_portal_employee.portal_employees_list', {
             'employees': employees,
-            'page_name': 'employees',
-        })
-
-    @http.route('/my/employees/<int:employee_id>', type='http', auth='user', website=True)
-    def portal_employee_detail(self, employee_id, **kwargs):
-        if not request.env.user.has_group('base.group_user'):
-            return request.redirect('/my')
-        employee = request.env['hr.employee'].sudo().browse(employee_id)
-        if not employee.exists():
-            return request.not_found()
-        return request.render('hr_portal_employee.portal_employee_detail', {
-            'employee': employee,
             'page_name': 'employees',
         })
 
