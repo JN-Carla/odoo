@@ -118,10 +118,32 @@
                     </div>
                 </div>
 
+                <!-- Feedback messages -->
+                <div t-if="success" class="row mb-3">
+                    <div class="col-12">
+                        <div class="alert alert-success mb-0">Pedido de férias enviado com sucesso. Aguarda aprovação.</div>
+                    </div>
+                </div>
+                <div t-if="error" class="row mb-3">
+                    <div class="col-12">
+                        <div class="alert alert-danger mb-0">
+                            <t t-if="error == 'invalid_dates'">Datas inválidas. Preenche a data de início e de fim.</t>
+                            <t t-elif="error == 'invalid_range'">A data de início tem de ser anterior ou igual à data de fim.</t>
+                            <t t-elif="error == 'no_leave_type'">Não foi possível encontrar um tipo de férias configurado.</t>
+                            <t t-else="">Não foi possível submeter o pedido de férias. Verifica se tens dias suficientes disponíveis.</t>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Leave requests table -->
                 <div class="row">
                     <div class="col-12">
-                        <h4>Os meus Pedidos de Férias</h4>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h4 class="mb-0">Os meus Pedidos de Férias</h4>
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modal_request_leave">
+                                Pedir Férias
+                            </button>
+                        </div>
                         <t t-if="not leaves">
                             <p class="text-muted">Nenhum pedido de férias encontrado.</p>
                         </t>
@@ -133,6 +155,7 @@
                                         <th>De</th>
                                         <th>Até</th>
                                         <th>Dias</th>
+                                        <th>Pedido em</th>
                                         <th>Estado</th>
                                     </tr>
                                 </thead>
@@ -143,16 +166,49 @@
                                             <td><t t-esc="leave.date_from.strftime('%d/%m/%Y') if leave.date_from else '-'"/></td>
                                             <td><t t-esc="leave.date_to.strftime('%d/%m/%Y') if leave.date_to else '-'"/></td>
                                             <td><t t-esc="'%.1f' % leave.number_of_days"/></td>
+                                            <td><t t-esc="leave.create_date.strftime('%d/%m/%Y') if leave.create_date else '-'"/></td>
                                             <td>
                                                 <span t-attf-class="badge #{'bg-success' if leave.state == 'validate' else 'bg-danger' if leave.state == 'refuse' else 'bg-warning text-dark'}">
                                                     <t t-esc="{'confirm': 'Por Aprovar', 'validate1': 'Segunda Aprovação', 'validate': 'Aprovado', 'refuse': 'Recusado', 'cancel': 'Cancelado'}.get(leave.state, leave.state)"/>
                                                 </span>
+                                                <div t-if="leave.state == 'refuse' and leave.refuse_reason" class="small text-muted mt-1">
+                                                    Motivo: <t t-esc="leave.refuse_reason"/>
+                                                </div>
                                             </td>
                                         </tr>
                                     </t>
                                 </tbody>
                             </table>
                         </t>
+                    </div>
+                </div>
+
+                <!-- Request leave modal -->
+                <div class="modal fade" id="modal_request_leave" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <form class="modal-content" action="/my/employee/leaves/request" method="post">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="modal-header">
+                                <h5 class="modal-title">Pedir Férias</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="request_date_from">De</label>
+                                        <input type="date" class="form-control" id="request_date_from" name="date_from" required="required"/>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="request_date_to">Até</label>
+                                        <input type="date" class="form-control" id="request_date_to" name="date_to" required="required"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                <button type="submit" class="btn btn-primary">Confirmar</button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
